@@ -1,0 +1,504 @@
+/* =========================================
+   SINGLE PRODUCT PAGE — EDITORIAL ROASTERY
+   DwarapalaShop Custom Theme
+   ========================================= */
+
+/* === TIPOGRAFI PREMIUM === */
+body.single-product {
+    font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
+}
+
+body.single-product .dw-product-title,
+body.single-product .dw-value-item h3,
+body.single-product .dw-related h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* === LAYOUT DASAR === */
+.dw-product-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.dw-single-product .woocommerce-breadcrumb {
+    font-size: 0.85rem;
+    color: #8a8a8a;
+    margin-bottom: 2.5rem;
+}
+
+.dw-single-product .woocommerce-breadcrumb a {
+    color: var(--color-secondary);
+    text-decoration: none;
+}
+
+.dw-product-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+/* === GALERI PRODUK (STICKY) === */
+.dw-product-gallery {
+    position: sticky;
+    top: 84px !important;
+    transition: top 0.3s ease;
+}
+
+/* Kompensasi admin bar WordPress saat login */
+.admin-bar .dw-product-gallery {
+    top: 116px !important;
+}
+
+.dw-single-product .dw-product-gallery img {
+    width: 100%;
+    height: auto !important;
+    border-radius: 12px;
+    box-shadow: 0 20px 45px rgba(26, 26, 26, 0.15);
+    transition: transform 0.6s ease;
+}
+
+.dw-single-product .dw-product-gallery:hover img {
+    transform: scale(1.02);
+}
+
+.dw-single-product .onsale {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: var(--color-secondary);
+    color: #fff;
+    border-radius: 999px;
+    padding: 0.45rem 1.1rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    z-index: 5;
+}
+
+/* === RINGKASAN PRODUK === */
+.dw-eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    font-size: 0.75rem;
+    color: var(--color-secondary);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.dw-product-title {
+    font-size: 2.75rem;
+    line-height: 1.15;
+    color: var(--color-primary);
+    margin-bottom: 0.75rem;
+}
+
+.dw-product-price .price {
+    font-size: 1.6rem;
+    color: var(--color-secondary);
+    font-weight: 700;
+}
+
+.dw-product-price .price del {
+    color: #9a9a9a;
+    font-weight: 400;
+    font-size: 1.1rem;
+    margin-right: 0.5rem;
+}
+
+.dw-product-excerpt p {
+    color: #555;
+    line-height: 1.8;
+    margin: 1.25rem 0 1.75rem;
+}
+
+.dw-label {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: #8a8a8a;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+}
+
+/* === CHIPS PROFIL RASA === */
+.dw-flavor-block {
+    margin-bottom: 1.5rem;
+}
+
+.dw-chip {
+    display: inline-block;
+    border: 1px solid var(--color-secondary);
+    color: var(--color-secondary);
+    border-radius: 999px;
+    padding: 0.32rem 0.95rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin: 0 0.4rem 0.4rem 0;
+    transition: all 0.3s ease;
+}
+
+.dw-chip:hover {
+    background: var(--color-secondary);
+    color: #fff;
+}
+
+/* === METER TINGKAT SANGRAI === */
+.dw-roast-block {
+    margin-bottom: 1.75rem;
+}
+
+.dw-roast-meter {
+    display: inline-flex;
+    gap: 0.45rem;
+    margin-right: 0.75rem;
+    vertical-align: middle;
+}
+
+.dw-roast-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #ddd;
+    transition: background 0.3s ease;
+}
+
+.dw-roast-dot.active {
+    background: var(--color-secondary);
+}
+
+.dw-roast-name {
+    font-size: 0.85rem;
+    color: #555;
+    font-weight: 500;
+}
+
+/* === TOMBOL BELI === */
+.dw-add-to-cart {
+    margin: 2rem 0 1.75rem;
+}
+
+.dw-add-to-cart form.cart {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+}
+
+.dw-add-to-cart .quantity .qty {
+    width: 70px;
+    padding: 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    text-align: center;
+}
+
+.dw-add-to-cart .single_add_to_cart_button {
+    background: var(--color-primary) !important;
+    color: #fff !important;
+    border: none !important;
+    padding: 0.95rem 2.4rem !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dw-add-to-cart .single_add_to_cart_button:hover {
+    background: var(--color-secondary) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(139, 90, 43, 0.3);
+}
+
+/* === META & TRUST BADGES === */
+.dw-product-meta {
+    font-size: 0.85rem;
+    color: #8a8a8a;
+    border-top: 1px solid var(--color-border);
+    padding-top: 1.1rem;
+}
+
+.dw-trust-row {
+    display: flex;
+    gap: 1.75rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.dw-trust-item {
+    font-size: 0.85rem;
+    color: #555;
+    display: flex;
+    gap: 0.45rem;
+    align-items: center;
+    font-weight: 500;
+}
+
+/* === BRAND VALUE BAND === */
+.dw-value-band {
+    margin: 4.5rem 0;
+    background: var(--color-primary);
+    color: var(--color-bg);
+    border-radius: 12px;
+    padding: 3.25rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+}
+
+.dw-value-item h3 {
+    color: #fff;
+    margin-bottom: 0.75rem;
+    font-size: 1.3rem;
+}
+
+.dw-value-item p {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    line-height: 1.7;
+}
+
+/* === TABS === */
+.dw-product-tabs .woocommerce-tabs ul.tabs {
+    list-style: none !important;
+    display: flex;
+    gap: 2.25rem;
+    border-bottom: 1px solid var(--color-border);
+    padding: 0 !important;
+    margin: 0 0 2rem !important;
+}
+
+.dw-product-tabs .woocommerce-tabs ul.tabs li {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: none !important;
+    border: none !important;
+}
+
+.dw-product-tabs .woocommerce-tabs ul.tabs li a {
+    display: block;
+    padding: 1rem 0.25rem;
+    color: #777;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.dw-product-tabs .woocommerce-tabs ul.tabs li.active a {
+    color: var(--color-primary);
+    border-bottom: 3px solid var(--color-secondary);
+}
+
+.dw-product-tabs .woocommerce-tabs ul.tabs li a:hover {
+    color: var(--color-primary);
+}
+
+.dw-product-tabs .shop_attributes td,
+.dw-product-tabs .shop_attributes th {
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* === PRODUK TERKAIT === */
+.dw-related h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2.1rem;
+    color: var(--color-primary);
+    margin: 4rem 0 2.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.dw-related h2::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: var(--color-border);
+}
+
+.dw-related ul.products {
+    display: flex !important;
+    flex-flow: row wrap !important;
+    gap: 2rem !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    width: 100% !important;
+    clear: both !important;
+}
+
+.dw-related ul.products li.product {
+    flex: 1 1 280px !important;
+    width: auto !important;
+    max-width: 100% !important;
+    float: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    background: #fff !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.dw-related ul.products li.product:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12) !important;
+}
+
+.dw-related ul.products li.product img {
+    width: 100% !important;
+    height: 250px !important;
+    object-fit: cover !important;
+    display: block;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+}
+
+.dw-related ul.products li.product .woocommerce-loop-product__title,
+.dw-related ul.products li.product h2 {
+    display: block;
+    padding: 1.1rem 1.25rem 0.4rem !important;
+    margin: 0 !important;
+    font-size: 1.05rem !important;
+    color: var(--color-primary) !important;
+    font-weight: 700;
+}
+
+.dw-related ul.products li.product .price {
+    display: block;
+    padding: 0 1.25rem 1.1rem !important;
+    color: var(--color-secondary) !important;
+    font-weight: 700;
+}
+
+.dw-related ul.products li.product .price del {
+    font-size: 0.85em;
+    color: #9a9a9a;
+    margin-right: 0.4rem;
+}
+
+.dw-related ul.products li.product .button,
+.dw-related ul.products li.product a.button {
+    display: block !important;
+    margin: 0 1.25rem 1.25rem !important;
+    text-align: center;
+    background: var(--color-primary) !important;
+    color: #fff !important;
+    border-radius: 6px !important;
+    padding: 0.7rem 1rem !important;
+    font-weight: 600 !important;
+    transition: background 0.3s ease;
+}
+
+.dw-related ul.products li.product .button:hover {
+    background: var(--color-secondary) !important;
+}
+
+.dw-related ul.products li.product .onsale {
+    top: 0.75rem !important;
+    left: 0.75rem !important;
+    margin: 0 !important;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 900px) {
+    .dw-product-layout {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .dw-product-gallery {
+        position: static !important;
+        top: auto !important;
+    }
+
+    .dw-value-band {
+        grid-template-columns: 1fr;
+        padding: 2.25rem;
+    }
+
+    .dw-related ul.products {
+        grid-template-columns: 1fr !important;
+    }
+
+    .dw-product-title {
+        font-size: 2.1rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .dw-product-container {
+        padding: 1rem;
+    }
+
+    .dw-product-title {
+        font-size: 1.75rem;
+    }
+
+    .dw-add-to-cart form.cart {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dw-add-to-cart .quantity {
+        width: 100%;
+    }
+
+    .dw-add-to-cart .quantity .qty {
+        width: 100%;
+    }
+
+    .dw-add-to-cart .single_add_to_cart_button {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   PENYETELAN RITME LAYAR — FINAL
+   ========================================= */
+@media (min-width: 901px) {
+
+    /* 1. Foto dikunci setinggi sisa layar pertama (crop rapi, sinematik) */
+    .dw-single-product .dw-product-gallery img {
+        height: calc(100vh - 420px) !important;
+        min-height: 420px;
+        max-height: none !important;
+        object-fit: cover !important;
+    }
+
+    /* 2. Rapatkan zona tengah: value band + tabs = satu layar padat */
+    .dw-value-band {
+        margin: 2.5rem 0;
+        padding: 2.75rem 3rem;
+        scroll-snap-align: start;
+        scroll-margin-top: 90px;
+    }
+
+    .dw-product-tabs {
+        scroll-snap-align: start;
+        scroll-margin-top: 90px;
+        margin-bottom: 2.5rem;
+    }
+
+    /* 3. Panel deskripsi diberi napas agar layar ketiga nyaman */
+    .dw-product-tabs .panel {
+        min-height: 220px;
+    }
+
+    /* 4. Produk terkait jadi penutup (layar keempat) */
+    .dw-related {
+        scroll-snap-align: start;
+        scroll-margin-top: 90px;
+    }
+}

@@ -1,0 +1,1408 @@
+/*
+Theme Name: Dwarapala Shop
+Theme URI: http://localhost/rizki-store
+Author: Rizki
+Author URI: http://localhost/rizki-store
+Description: Custom theme untuk DwarapalaShop (Specialty Coffee Roastery). Dibangun dengan clean code tanpa page builder.
+Version: 1.0.0
+Text Domain: dwarapala-shop
+*/
+
+/* === RESET & BASE === */
+:root {
+    --color-primary: #2C3E2C;
+    --color-secondary: #8B5A2B;
+    --color-bg: #F9F7F2;
+    --color-text: #1A1A1A;
+    --color-light: #FFFFFF;
+    --color-border: #E0E0E0;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+}
+
+/* === LINKS & BUTTONS === */
+a {
+    color: var(--color-secondary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--color-primary);
+}
+
+/* === HEADER (OPTIMIZED - NO FLICKERING) === */
+.site-header {
+    background-color: var(--color-primary) !important;
+    color: var(--color-bg) !important;
+    padding: 1.25rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: padding 0.2s ease, box-shadow 0.2s ease;
+    will-change: padding;
+    min-height: 70px;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 1rem;
+}
+
+.site-branding {
+    text-align: left;
+    flex: 0 0 auto;
+}
+
+.site-title {
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+    margin: 0;
+    font-weight: 600;
+    transition: font-size 0.2s ease;
+}
+
+.site-title a {
+    color: var(--color-bg) !important;
+    text-decoration: none;
+}
+
+.site-description {
+    font-style: italic;
+    font-size: 0.75rem;
+    margin-top: 0.2rem;
+    opacity: 0.85;
+    color: var(--color-bg) !important;
+    transition: opacity 0.15s ease, max-height 0.15s ease;
+    max-height: 20px;
+    overflow: hidden;
+}
+
+/* === NAVIGATION MENU === */
+.main-navigation {
+    flex: 1;
+}
+
+.main-navigation ul,
+.main-navigation li {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.main-navigation ul {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: nowrap;
+}
+
+.main-navigation a {
+    color: var(--color-bg) !important;
+    text-decoration: none !important;
+    font-weight: 500;
+    padding: 0.5rem 0.85rem;
+    display: block;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.main-navigation a:hover {
+    color: var(--color-secondary) !important;
+    background-color: rgba(255,255,255,0.1);
+    border-radius: 4px;
+}
+
+/* === HEADER ACTIONS (CART) === */
+.header-actions {
+    flex: 0 0 auto;
+    text-align: right;
+}
+
+.cart-link {
+    color: var(--color-bg) !important;
+    text-decoration: none !important;
+    font-weight: 500;
+    padding: 0.5rem 0.85rem;
+    display: inline-block;
+    white-space: nowrap;
+    transition: padding 0.2s ease;
+}
+
+.cart-link:hover {
+    color: var(--color-secondary) !important;
+}
+
+/* === HEADER SCROLLED (RAMPING SAAT SCROLL) === */
+.header-scrolled {
+    padding: 0.5rem 0 !important;
+    transition: padding 0.2s ease, box-shadow 0.2s ease;
+}
+
+.header-scrolled .site-title {
+    font-size: 1.3rem !important;
+    letter-spacing: 2px;
+}
+
+.header-scrolled .site-description {
+    opacity: 0 !important;
+    max-height: 0 !important;
+    margin: 0 !important;
+}
+
+.header-scrolled .main-navigation a {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+}
+
+.header-scrolled .cart-link {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+}
+
+/* === KOMPENSASI ADMIN BAR WORDPRESS === */
+@media screen and (min-width: 783px) {
+    .admin-bar .site-header {
+        top: 32px;
+    }
+}
+
+@media screen and (max-width: 782px) {
+    .admin-bar .site-header {
+        top: 46px;
+    }
+}
+
+/* === HERO SECTION === */
+.hero-section {
+    position: relative;
+    height: 80vh;
+    min-height: 500px;
+    background: linear-gradient(135deg, var(--color-primary) 0%, #1a2a1a 100%) !important;
+    background-color: var(--color-primary) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--color-light) !important;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0.3;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='none' stroke='white' stroke-width='0.5' opacity='0.1'/%3E%3C/svg%3E");
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 2rem;
+    color: var(--color-light) !important;
+}
+
+.hero-title {
+    font-size: 5rem;
+    letter-spacing: 1rem;
+    margin-bottom: 1rem;
+    font-weight: 300;
+    color: var(--color-light) !important;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    font-style: italic;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+    color: var(--color-light) !important;
+}
+
+.hero-tagline {
+    font-size: 1.2rem;
+    margin-bottom: 3rem;
+    opacity: 0.8;
+    color: var(--color-light) !important;
+}
+
+.hero-cta {
+    display: inline-block;
+    padding: 1rem 3rem;
+    background-color: var(--color-secondary) !important;
+    color: var(--color-light) !important;
+    text-decoration: none !important;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.hero-cta:hover {
+    background-color: #a0683a !important;
+    transform: translateY(-2px);
+}
+
+/* === SECTIONS === */
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+}
+
+/* === CATEGORIES SECTION === */
+.categories-section {
+    background-color: var(--color-bg);
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.category-card {
+    background: var(--color-light);
+    padding: 3rem 2rem;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+}
+
+.category-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.category-card h3 {
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+}
+
+.category-card p {
+    color: #666;
+    font-style: italic;
+}
+
+/* === PRODUCTS SECTION === */
+.featured-section {
+    background-color: var(--color-light);
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.product-card {
+    background: var(--color-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-image {
+    height: 250px;
+    background-color: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.placeholder-img {
+    color: #999;
+    font-style: italic;
+}
+
+.product-info {
+    padding: 1.5rem;
+}
+
+.product-info h3 {
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+}
+
+.product-origin {
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.product-profile {
+    color: var(--color-secondary);
+    font-style: italic;
+    margin-bottom: 1rem;
+}
+
+.product-price {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+/* === ABOUT SECTION === */
+.about-section {
+    background-color: var(--color-bg);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.about-text h2 {
+    color: var(--color-primary);
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.about-text p {
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+    color: #555;
+}
+
+.about-image {
+    height: 400px;
+    background-color: #d0d0d0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* === BREW GUIDE SECTION === */
+.brew-guide-section {
+    background-color: var(--color-light);
+}
+
+.brew-methods {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.brew-card {
+    background: var(--color-bg);
+    padding: 2.5rem;
+    text-align: center;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.brew-card:hover {
+    transform: translateY(-5px);
+}
+
+.brew-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.brew-card h3 {
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+}
+
+/* === BUTTONS === */
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-light) !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-secondary);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-primary);
+    color: var(--color-light) !important;
+}
+
+.center-cta {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+/* === FOOTER === */
+.site-footer {
+    background-color: var(--color-text);
+    color: #ccc;
+    padding: 4rem 0 2rem;
+    margin-top: 4rem;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.footer-widgets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.footer-widget h3 {
+    color: var(--color-light);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.footer-menu,
+.site-footer ul {
+    list-style: none !important;
+    padding: 0 !important;
+}
+
+.site-footer a {
+    color: #ccc !important;
+    text-decoration: none !important;
+}
+
+.site-footer a:hover {
+    color: var(--color-secondary) !important;
+}
+
+.site-info {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid #333;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 900px) {
+    .hero-title {
+        font-size: 3rem;
+        letter-spacing: 0.5rem;
+    }
+    
+    .categories-grid,
+    .products-grid,
+    .brew-methods {
+        grid-template-columns: 1fr;
+    }
+    
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-widgets {
+        grid-template-columns: 1fr;
+    }
+    
+    .header-container {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+    
+    .site-branding {
+        text-align: center;
+        width: 100%;
+        order: 1;
+    }
+    
+    .main-navigation {
+        order: 3;
+        width: 100%;
+    }
+    
+    .main-navigation ul {
+        justify-content: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+    
+    .main-navigation a {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.8rem;
+    }
+    
+    .header-actions {
+        order: 2;
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+    }
+    
+    .site-header {
+        position: relative;
+        padding: 1rem 0;
+    }
+    
+    .header-scrolled {
+        padding: 0.5rem 0 !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .main-navigation ul {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
+/* =========================================
+   VIEWPORT PACING — SATU SECTION SATU LAYAR
+   (khusus homepage & section marketing)
+   ========================================= */
+@media (min-width: 901px) {
+    /* Scroll snap lembut: membantu berhenti rapi di tiap section,
+       tapi tidak mengurung pengguna (proximity, bukan mandatory) */
+    html {
+        scroll-snap-type: y proximity;
+    }
+
+    .hero-section,
+    .categories-section,
+    .featured-section,
+    .about-section,
+    .brew-guide-section {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        scroll-snap-align: start;
+        scroll-margin-top: 70px; /* kompensasi header ramping */
+    }
+
+    .hero-section {
+        scroll-margin-top: 0;
+    }
+
+    /* Padatkan padding agar konten muat dalam 1 layar */
+    .container {
+        padding: 3.5rem 2rem;
+        width: 100%;
+    }
+
+    .section-title {
+        font-size: 2.2rem;
+    }
+
+    .section-subtitle {
+        margin-bottom: 2.25rem;
+    }
+
+    .categories-grid,
+    .products-grid,
+    .brew-methods {
+        margin-bottom: 0;
+    }
+
+    .product-image {
+        height: 210px;
+    }
+
+    .category-card {
+        padding: 2.25rem 1.75rem;
+    }
+
+    .brew-card {
+        padding: 2rem;
+    }
+
+    .about-image {
+        height: 320px;
+    }
+}
+
+/* =========================================
+   ABOVE-THE-FOLD — SEMUA INFO BELI DALAM 1 LAYAR
+   ========================================= */
+@media (min-width: 901px) {
+    .dw-product-container {
+        padding-top: 1.5rem;
+    }
+
+    .dw-single-product .woocommerce-breadcrumb {
+        margin-bottom: 1.5rem;
+    }
+
+    /* Layout produk mengisi tepat satu layar */
+    .dw-product-layout {
+        min-height: calc(100vh - 190px);
+        align-items: center;
+        gap: 3.5rem;
+    }
+
+    /* Foto dibatasi agar tidak menjulang keluar layar */
+    .dw-single-product .dw-product-gallery img {
+        max-height: calc(100vh - 240px);
+        object-fit: cover;
+    }
+
+    /* Tipografi & spacing dipadatkan */
+    .dw-product-title {
+        font-size: 2.6rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .dw-product-price .price {
+        font-size: 1.5rem;
+    }
+
+    .dw-product-excerpt p {
+        margin: 1rem 0 1.25rem;
+    }
+
+    .dw-flavor-block {
+        margin-bottom: 1.1rem;
+    }
+
+    .dw-roast-block {
+        margin-bottom: 1.25rem;
+    }
+
+    .dw-add-to-cart {
+        margin: 1.5rem 0 1.25rem;
+        padding-top: 1.25rem;
+    }
+
+    .dw-trust-row {
+        margin-top: 1.1rem;
+    }
+}
+
+/* Ikon kaca pembesar yang melayang — hilangkan */
+.woocommerce-product-gallery__trigger {
+    display: none !important;
+}
+
+/* =========================================
+   ANTI-FLICKER: matikan scroll anchoring
+   agar browser tidak "berkelahi" dengan header
+   ========================================= */
+body {
+    overflow-anchor: none;
+}
+
+/* =========================================
+   FIX: GAMBAR KARTU PRODUK HOMEPAGE
+   (agar tidak meluber dan menimpa judul)
+   ========================================= */
+.product-image {
+    height: 250px;
+    overflow: hidden;
+    position: relative;
+    background-color: #e0e0e0;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+/* Efek zoom halus saat kartu disentuh */
+.product-card:hover .product-image img {
+    transform: scale(1.05);
+}
+
+@media (min-width: 901px) {
+    .product-image {
+        height: 210px;
+    }
+}
+
+/* =========================================
+   SHOP (TOKO)
+   Seluruh styling grid & kartu produk ada di woocommerce.css
+   (satu sumber kebenaran). Jangan duplikasi aturan
+   ul.products / li.product di file ini.
+   ========================================= */
+
+/* Cegah halaman melebar ke samping (penyebab tampilan terpotong di kanan) */
+html, body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+/* === ACTIVE NAV & GLOBAL FOCUS === */
+.main-navigation .current-menu-item > a {
+    color: #E4C9A8 !important;
+    box-shadow: inset 0 -2px 0 #E4C9A8;
+    border-radius: 4px 4px 0 0;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+}
+/* =========================================
+   HERO VIDEO + EFEK 3D FLOATING
+   ========================================= */
+
+/* --- Video Background --- */
+.hero-video {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px; /* Aktifkan 3D space */
+}
+
+.hero-video-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    object-fit: cover;
+}
+
+/* Overlay gradient untuk kontras teks */
+.hero-video .hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(44, 62, 44, 0.75) 0%,
+        rgba(26, 42, 26, 0.85) 100%
+    );
+    z-index: 2;
+}
+
+/* --- Konten 3D --- */
+.hero-3d {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    transform-style: preserve-3d;
+    animation: heroFloat 6s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+    0%, 100% {
+        transform: translateY(0) rotateX(0deg);
+    }
+    50% {
+        transform: translateY(-15px) rotateX(2deg);
+    }
+}
+
+/* Layer belakang: subtitle */
+.hero-3d-layer--back {
+    transform: translateZ(-50px);
+    opacity: 0.85;
+}
+
+.hero-3d-layer--back .hero-subtitle {
+    font-size: 1.3rem;
+    font-style: italic;
+    color: #D8B08C;
+    letter-spacing: 0.15em;
+    text-shadow: 
+        0 2px 4px rgba(0,0,0,0.5),
+        0 4px 8px rgba(0,0,0,0.3);
+}
+
+/* Layer tengah: judul utama */
+.hero-3d-layer--mid {
+    transform: translateZ(0);
+    margin: 1rem 0;
+}
+
+.hero-3d-layer--mid .hero-title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    letter-spacing: 0.5rem;
+    font-weight: 300;
+    color: #fff;
+    text-shadow: 
+        0 2px 0 rgba(0,0,0,0.3),
+        0 4px 0 rgba(0,0,0,0.2),
+        0 8px 20px rgba(0,0,0,0.5),
+        0 12px 40px rgba(0,0,0,0.4);
+    animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    0% {
+        text-shadow: 
+            0 2px 0 rgba(0,0,0,0.3),
+            0 4px 0 rgba(0,0,0,0.2),
+            0 8px 20px rgba(0,0,0,0.5);
+    }
+    100% {
+        text-shadow: 
+            0 2px 0 rgba(0,0,0,0.3),
+            0 4px 0 rgba(0,0,0,0.2),
+            0 8px 20px rgba(0,0,0,0.5),
+            0 0 30px rgba(216, 176, 140, 0.3);
+    }
+}
+
+/* Layer depan: tagline + tombol */
+.hero-3d-layer--front {
+    transform: translateZ(50px);
+}
+
+.hero-3d-layer--front .hero-tagline {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 2.5rem;
+    text-shadow: 
+        0 2px 4px rgba(0,0,0,0.6),
+        0 4px 8px rgba(0,0,0,0.4);
+    letter-spacing: 0.05em;
+}
+
+.hero-3d-layer--front .hero-cta {
+    display: inline-block;
+    padding: 1rem 3rem;
+    background: linear-gradient(135deg, #A8794D 0%, #8B5A2B 100%);
+    color: #fff !important;
+    text-decoration: none !important;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0.05em;
+    box-shadow: 
+        0 4px 0 #6B4423,
+        0 8px 20px rgba(0,0,0,0.4),
+        0 12px 40px rgba(168, 121, 77, 0.3);
+    transition: all 0.3s ease;
+    animation: buttonPulse 2s ease-in-out infinite;
+}
+
+@keyframes buttonPulse {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+.hero-3d-layer--front .hero-cta:hover {
+    background: linear-gradient(135deg, #C4956A 0%, #A8794D 100%);
+    box-shadow: 
+        0 6px 0 #6B4423,
+        0 12px 30px rgba(0,0,0,0.5),
+        0 16px 50px rgba(168, 121, 77, 0.5);
+    transform: translateY(-5px);
+    animation: none;
+}
+
+/* --- Efek Parallax saat Scroll --- */
+@media (min-width: 901px) {
+    .hero-video {
+        background-attachment: fixed;
+    }
+}
+
+/* --- Responsive: Matikan 3D di Mobile untuk Performa --- */
+@media (max-width: 768px) {
+    .hero-video {
+        perspective: none;
+        height: 80vh;
+    }
+    
+    .hero-3d {
+        animation: none;
+        transform: none;
+    }
+    
+    .hero-3d-layer--back,
+    .hero-3d-layer--mid,
+    .hero-3d-layer--front {
+        transform: none;
+    }
+    
+    .hero-3d-layer--mid .hero-title {
+        font-size: 3rem;
+        letter-spacing: 0.3rem;
+    }
+    
+    .hero-video-bg {
+        object-position: center;
+    }
+}
+
+/* --- Reduced Motion: Matikan animasi untuk user yang sensitif --- */
+@media (prefers-reduced-motion: reduce) {
+    .hero-3d,
+    .hero-3d-layer--mid .hero-title,
+    .hero-3d-layer--front .hero-cta {
+        animation: none !important;
+    }
+}
+
+/* =========================================
+   HALAMAN TENTANG KAMI — EDITORIAL LUXURY
+   ========================================= */
+
+/* --- 1. Hero --- */
+.dw-about-hero {
+    background: linear-gradient(160deg, #26392C 0%, #16241a 100%);
+    color: #F4F0E7;
+    padding: 7rem 2rem 6rem;
+}
+.dw-about-hero__inner { max-width: 900px; margin: 0 auto; text-align: center; }
+.dw-about-hero .dw-shop-eyebrow { color: #D8B08C; }
+.dw-about-hero__title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.6rem, 6vw, 4.5rem);
+    line-height: 1.08;
+    margin: 0 0 1.5rem;
+    color: #fff;
+}
+.dw-about-hero__lead {
+    max-width: 56ch;
+    margin: 0 auto;
+    color: rgba(244,240,231,.85);
+    line-height: 1.85;
+    font-size: 1.05rem;
+}
+
+/* --- 2. Story split --- */
+.dw-about-story { background: #F4F0E7; padding: 5.5rem 2rem; }
+.dw-about-story__inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.15fr .85fr;
+    gap: 4rem; align-items: center;
+}
+.dw-about-story__text .dw-shop-eyebrow { color: #A8794D; }
+.dw-about-story__text h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    color: #26392C; margin: 0 0 1.25rem;
+}
+.dw-about-story__text p { color: #55564E; line-height: 1.9; margin-bottom: 1.1rem; }
+.dw-about-story__visual {
+    background: #26392C; border-radius: 16px;
+    padding: 4.5rem 2rem; text-align: center; color: #F4F0E7;
+    box-shadow: 0 24px 48px rgba(25,28,25,.18);
+}
+.dw-about-monogram {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 6rem; line-height: 1; color: #D8B08C;
+}
+.dw-about-monogram-caption {
+    margin-top: 1rem; font-size: .8rem; letter-spacing: .18em;
+    text-transform: uppercase; color: rgba(244,240,231,.7);
+}
+
+/* --- 3. Values --- */
+.dw-about-values { background: #26392C; color: #F4F0E7; padding: 5.5rem 2rem; }
+.dw-about-values__inner { max-width: 1100px; margin: 0 auto; }
+.dw-about-values .dw-shop-eyebrow { color: #D8B08C; }
+.dw-about-values__title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    color: #fff; margin: 0 0 2.5rem;
+}
+.dw-about-values__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.dw-about-value {
+    border: 1px solid rgba(255,255,255,.14);
+    background: rgba(255,255,255,.05);
+    border-radius: 14px; padding: 2rem 1.75rem;
+    transition: transform .2s ease, background .2s ease;
+}
+.dw-about-value:hover { transform: translateY(-4px); background: rgba(255,255,255,.09); }
+.dw-about-value__num {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2.2rem; color: rgba(216,176,140,.55);
+    display: block; margin-bottom: .75rem;
+}
+.dw-about-value h3 { color: #fff; font-size: 1.1rem; margin-bottom: .5rem; }
+.dw-about-value p { color: rgba(244,240,231,.75); font-size: .92rem; line-height: 1.75; margin: 0; }
+
+/* --- 4. Process timeline --- */
+.dw-about-process { background: #F4F0E7; padding: 5.5rem 2rem; }
+.dw-about-process__inner { max-width: 800px; margin: 0 auto; }
+.dw-about-process .dw-shop-eyebrow { color: #A8794D; }
+.dw-about-process__title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    color: #26392C; margin: 0 0 2rem;
+}
+.dw-about-steps { list-style: none; margin: 0; padding: 0; }
+.dw-about-step {
+    display: grid; grid-template-columns: 44px 1fr; gap: 1.5rem;
+    padding: 1.75rem 0; border-top: 1px solid #DEDCD3;
+    align-items: start;
+}
+.dw-about-step:last-child { border-bottom: 1px solid #DEDCD3; }
+.dw-about-step__num {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: #26392C; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1rem;
+}
+.dw-about-step h3 { color: #26392C; font-size: 1.1rem; margin-bottom: .4rem; }
+.dw-about-step p { color: #55564E; line-height: 1.8; margin: 0; }
+
+/* --- 5. Quote band --- */
+.dw-about-quote {
+    background: #A8794D; color: #fff;
+    padding: 5rem 2rem; text-align: center;
+}
+.dw-about-quote blockquote {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+    line-height: 1.35; font-style: italic;
+    max-width: 24ch; margin: 0 auto 1.25rem;
+}
+.dw-about-quote cite {
+    font-style: normal; font-size: .85rem;
+    letter-spacing: .18em; text-transform: uppercase;
+    color: rgba(255,255,255,.85);
+}
+
+/* --- 6. CTA --- */
+.dw-about-cta { background: #F4F0E7; padding: 5.5rem 2rem; text-align: center; }
+.dw-about-cta h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    color: #26392C; margin-bottom: .75rem;
+}
+.dw-about-cta p { color: #55564E; max-width: 48ch; margin: 0 auto 2rem; line-height: 1.8; }
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+    .dw-about-hero { padding: 5rem 1.5rem 4rem; }
+    .dw-about-story__inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .dw-about-values__grid { grid-template-columns: 1fr; }
+    .dw-about-story, .dw-about-values, .dw-about-process, .dw-about-cta { padding: 4rem 1.5rem; }
+}
+
+/* =========================================
+   HALAMAN PANDUAN SEDUH — EDITORIAL LUXURY
+   ========================================= */
+
+/* --- 1. Hero --- */
+.dw-brew-hero { background: #F4F0E7; padding: 6.5rem 2rem 5rem; border-bottom: 1px solid #DEDCD3; }
+.dw-brew-hero__inner { max-width: 900px; margin: 0 auto; text-align: center; }
+.dw-brew-hero .dw-shop-eyebrow { color: #A8794D; }
+.dw-brew-hero__title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.12; color: #26392C; margin: 0 0 1.25rem; }
+.dw-brew-hero__lead { max-width: 56ch; margin: 0 auto; color: #74756D; line-height: 1.85; font-size: 1.05rem; }
+
+/* --- Judul section bersama --- */
+.dw-brew-section-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.8rem, 3vw, 2.4rem); color: #26392C; margin: 0 0 2.5rem; }
+.dw-brew-section-title--light { color: #fff; }
+
+/* --- 2. Empat pilar --- */
+.dw-brew-pillars { background: #fff; padding: 5.5rem 2rem; }
+.dw-brew-pillars__inner { max-width: 1100px; margin: 0 auto; }
+.dw-brew-pillars .dw-shop-eyebrow { color: #A8794D; }
+.dw-brew-pillars__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.dw-brew-pillar { border-top: 3px solid #26392C; padding-top: 1.25rem; }
+.dw-brew-pillar__num { font-family: 'Playfair Display', Georgia, serif; font-size: 1.6rem; color: #A8794D; display: block; margin-bottom: .5rem; }
+.dw-brew-pillar h3 { color: #26392C; font-size: 1.05rem; margin-bottom: .5rem; }
+.dw-brew-pillar p { color: #74756D; font-size: .9rem; line-height: 1.75; margin: 0; }
+
+/* --- 3. Kartu metode --- */
+.dw-brew-methods { background: #F4F0E7; padding: 5.5rem 2rem; }
+.dw-brew-methods__inner { max-width: 900px; margin: 0 auto; }
+.dw-brew-methods .dw-shop-eyebrow { color: #A8794D; }
+.dw-brew-method { background: #fff; border: 1px solid #DEDCD3; border-radius: 16px; padding: 2.5rem; margin-bottom: 2rem; box-shadow: 0 4px 18px rgba(25,28,25,.05); }
+.dw-brew-method__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; margin-bottom: 1.75rem; }
+.dw-brew-method__title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.6rem; color: #26392C; margin-bottom: .5rem; }
+.dw-brew-method__desc { color: #74756D; line-height: 1.8; margin: 0; max-width: 60ch; }
+.dw-brew-method__level { flex: 0 0 auto; background: #26392C; color: #F4F0E7; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: .45rem 1rem; border-radius: 999px; }
+.dw-brew-method__body { display: grid; grid-template-columns: .9fr 1.1fr; gap: 2.5rem; }
+.dw-brew-method__params { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; align-content: start; }
+.dw-brew-method__params div { background: #F4F0E7; border-radius: 10px; padding: .9rem 1rem; }
+.dw-brew-method__params strong { display: block; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #A8794D; margin-bottom: .25rem; }
+.dw-brew-method__params span { color: #252722; font-weight: 600; font-size: .95rem; }
+.dw-brew-method__steps { list-style: none; counter-reset: brewstep; margin: 0; padding: 0; }
+.dw-brew-method__steps li { counter-increment: brewstep; position: relative; padding: 0 0 1.1rem 2.6rem; color: #55564E; line-height: 1.75; font-size: .95rem; }
+.dw-brew-method__steps li::before { content: counter(brewstep, decimal-leading-zero); position: absolute; left: 0; top: .1rem; font-family: 'Playfair Display', Georgia, serif; font-size: 1.05rem; color: #A8794D; font-weight: 700; }
+.dw-brew-method__steps li:not(:last-child)::after { content: ""; position: absolute; left: .8rem; top: 1.7rem; bottom: -.2rem; width: 1px; background: #DEDCD3; }
+
+/* --- 4. Tabel panduan cepat --- */
+.dw-brew-table { background: #fff; padding: 5.5rem 2rem; }
+.dw-brew-table__inner { max-width: 1000px; margin: 0 auto; }
+.dw-brew-table .dw-shop-eyebrow { color: #A8794D; }
+.dw-brew-table__wrap { overflow-x: auto; border: 1px solid #DEDCD3; border-radius: 14px; }
+.dw-brew-table table { width: 100%; border-collapse: collapse; min-width: 640px; }
+.dw-brew-table th { background: #26392C; color: #F4F0E7; text-align: left; padding: 1rem 1.25rem; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+.dw-brew-table td { padding: 1rem 1.25rem; border-top: 1px solid #DEDCD3; color: #55564E; font-size: .92rem; }
+.dw-brew-table tbody tr:nth-child(even) { background: #F4F0E7; }
+.dw-brew-table td:first-child { font-weight: 700; color: #26392C; }
+
+/* --- 5. Merawat kopi --- */
+.dw-brew-storage { background: #26392C; color: #F4F0E7; padding: 5.5rem 2rem; }
+.dw-brew-storage__inner { max-width: 1100px; margin: 0 auto; }
+.dw-brew-storage .dw-shop-eyebrow { color: #D8B08C; }
+.dw-brew-storage__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.dw-brew-store { border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); border-radius: 14px; padding: 1.9rem 1.75rem; transition: transform .2s ease, background .2s ease; }
+.dw-brew-store:hover { transform: translateY(-4px); background: rgba(255,255,255,.09); }
+.dw-brew-store h3 { color: #fff; font-size: 1.05rem; margin-bottom: .5rem; }
+.dw-brew-store p { color: rgba(244,240,231,.75); font-size: .92rem; line-height: 1.75; margin: 0; }
+
+/* --- 6. CTA --- */
+.dw-brew-cta { background: #F4F0E7; padding: 5.5rem 2rem; text-align: center; }
+.dw-brew-cta h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.8rem, 3vw, 2.4rem); color: #26392C; margin-bottom: .75rem; }
+.dw-brew-cta p { color: #74756D; max-width: 48ch; margin: 0 auto 2rem; line-height: 1.8; }
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+    .dw-brew-pillars__grid { grid-template-columns: repeat(2, 1fr); }
+    .dw-brew-method__body { grid-template-columns: 1fr; gap: 1.75rem; }
+    .dw-brew-method__head { flex-direction: column; gap: 1rem; }
+    .dw-brew-storage__grid { grid-template-columns: 1fr; }
+    .dw-brew-hero, .dw-brew-pillars, .dw-brew-methods,
+    .dw-brew-table, .dw-brew-storage, .dw-brew-cta { padding: 4rem 1.5rem; }
+}
+@media (max-width: 560px) {
+    .dw-brew-pillars__grid { grid-template-columns: 1fr; }
+    .dw-brew-method { padding: 1.75rem; }
+}
+
+/* =========================================
+   ABOUT SECTION — UKURAN TERKENDALI & PROPORSIONAL
+   ========================================= */
+
+/* Kunci container agar tidak melebar penuh di layar besar */
+.about-section .container {
+    max-width: 1200px !important;
+    width: 100%;
+    margin: 0 auto;
+    padding: 4.5rem 2rem;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+/* Gambar portrait dengan batas ukuran maksimal */
+.about-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 24px 55px rgba(26, 26, 26, 0.18);
+    width: 100%;
+    max-width: 430px;        /* ← Batas lebar: tidak akan raksasa lagi */
+    aspect-ratio: 4 / 5;     /* Tinggi otomatis ±537px */
+    max-height: 540px;
+    justify-self: end;       /* Rapat ke sisi kanan, sejajar teks */
+    background: #d0d0d0;
+}
+
+.about-img-real {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 60%;  /* Fokus ke aliran kopi & gelas */
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.about-image:hover .about-img-real {
+    transform: scale(1.04);
+}
+
+/* Responsive: gambar pindah ke tengah atas di mobile */
+@media (max-width: 900px) {
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+    .about-image {
+        justify-self: center;
+        max-width: 420px;
+    }
+}
+
+
+
+/* =========================================
+   HALAMAN KONTAK — EDITORIAL LUXURY
+   ========================================= */
+
+/* --- 1. Hero --- */
+.dw-contact-hero { background: #F4F0E7; padding: 6.5rem 2rem 5rem; border-bottom: 1px solid #DEDCD3; }
+.dw-contact-hero__inner { max-width: 900px; margin: 0 auto; text-align: center; }
+.dw-contact-hero .dw-shop-eyebrow { color: #A8794D; }
+.dw-contact-hero__title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.12; color: #26392C; margin: 0 0 1.25rem; }
+.dw-contact-hero__lead { max-width: 56ch; margin: 0 auto; color: #74756D; line-height: 1.85; font-size: 1.05rem; }
+
+/* --- 2. Info + Form Split --- */
+.dw-contact-main { background: #fff; padding: 5.5rem 2rem; }
+.dw-contact-main__inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1.3fr;
+    gap: 5rem; align-items: start;
+}
+
+.dw-contact-block { margin-bottom: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid #DEDCD3; }
+.dw-contact-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.dw-contact-block__num {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.5rem; color: #A8794D;
+    display: block; margin-bottom: .5rem;
+}
+.dw-contact-block h3 { color: #26392C; font-size: 1.15rem; margin-bottom: .6rem; }
+.dw-contact-block p { color: #55564E; line-height: 1.8; margin: 0; }
+.dw-contact-block a { color: #26392C; text-decoration: none; border-bottom: 1px solid #DEDCD3; transition: border-color .2s ease, color .2s ease; }
+.dw-contact-block a:hover { color: #A8794D; border-bottom-color: #A8794D; }
+
+.dw-contact-social { display: flex; gap: 1.25rem; margin-top: .5rem; }
+.dw-contact-social a { font-weight: 600; font-size: .9rem; }
+
+/* Form */
+.dw-contact-form-wrap { background: #F4F0E7; border-radius: 16px; padding: 2.75rem 2.5rem; }
+.dw-contact-form-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.8rem; color: #26392C; margin: 0 0 .4rem; }
+.dw-contact-form-subtitle { color: #74756D; margin-bottom: 2rem; }
+
+.dw-contact-notice { padding: 1rem 1.25rem; border-radius: 10px; margin-bottom: 1.5rem; font-size: .92rem; font-weight: 600; }
+.dw-contact-notice--success { background: #E6F0E6; color: #26392C; border-left: 3px solid #26392C; }
+.dw-contact-notice--error { background: #FCECEA; color: #a00; border-left: 3px solid #a00; }
+
+.dw-contact-form { display: grid; gap: 1.25rem; }
+.dw-hp { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; }
+
+.dw-contact-field label {
+    display: block; font-size: .72rem; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase;
+    color: #26392C; margin-bottom: .5rem;
+}
+.dw-contact-field input,
+.dw-contact-field select,
+.dw-contact-field textarea {
+    width: 100%; padding: .95rem 1.1rem;
+    border: 1px solid #DEDCD3; border-radius: 8px;
+    background: #fff; color: #252722;
+    font-family: inherit; font-size: .95rem;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+.dw-contact-field textarea { resize: vertical; min-height: 140px; }
+.dw-contact-field input:focus,
+.dw-contact-field select:focus,
+.dw-contact-field textarea:focus {
+    outline: none; border-color: #A8794D;
+    box-shadow: 0 0 0 3px rgba(168,121,77,.15);
+}
+
+.dw-contact-submit {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: .6rem; background: #26392C; color: #fff;
+    border: none; padding: 1rem 2rem; border-radius: 8px;
+    font-family: inherit; font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: background .2s ease, transform .2s ease;
+    margin-top: .5rem;
+}
+.dw-contact-submit:hover { background: #A8794D; transform: translateY(-1px); }
+.dw-contact-submit__arrow { transition: transform .2s ease; }
+.dw-contact-submit:hover .dw-contact-submit__arrow { transform: translateX(4px); }
+
+/* --- 3. FAQ --- */
+.dw-contact-faq { background: #F4F0E7; padding: 5.5rem 2rem; }
+.dw-contact-faq__inner { max-width: 1100px; margin: 0 auto; }
+.dw-contact-faq .dw-shop-eyebrow { color: #A8794D; }
+.dw-contact-faq__title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.8rem, 3vw, 2.4rem); color: #26392C; margin: 0 0 2.5rem; }
+.dw-contact-faq__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.dw-contact-faq__item { background: #fff; padding: 1.75rem 2rem; border-radius: 14px; border-left: 3px solid #A8794D; }
+.dw-contact-faq__item h3 { color: #26392C; font-size: 1.05rem; margin-bottom: .5rem; }
+.dw-contact-faq__item p { color: #55564E; line-height: 1.75; margin: 0; font-size: .92rem; }
+
+/* --- 4. CTA --- */
+.dw-contact-cta { background: #26392C; color: #F4F0E7; padding: 5.5rem 2rem; text-align: center; }
+.dw-contact-cta h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.8rem, 3vw, 2.4rem); color: #fff; margin-bottom: .75rem; }
+.dw-contact-cta p { color: rgba(244,240,231,.85); max-width: 48ch; margin: 0 auto 2rem; line-height: 1.8; }
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+    .dw-contact-main__inner { grid-template-columns: 1fr; gap: 3rem; }
+    .dw-contact-faq__grid { grid-template-columns: 1fr; }
+    .dw-contact-hero, .dw-contact-main, .dw-contact-faq, .dw-contact-cta { padding: 4rem 1.5rem; }
+    .dw-contact-form-wrap { padding: 2rem 1.5rem; }
+}

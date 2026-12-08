@@ -1,0 +1,447 @@
+/* =========================================
+   DWARAPALA SHOP — WOOCOMMERCE STYLESHEET
+   Versi Final: Grid 3 Kolom Bulletproof
+   ========================================= */
+
+:root {
+    --dw-copper: #A8794D;
+    --dw-ivory: #F4F0E7;
+    --dw-charcoal: #191C19;
+    --dw-forest: #26392C;
+    --dw-text: #252722;
+    --dw-text-2: #74756D;
+    --dw-border: #DEDCD3;
+}
+
+/* ============ SHOP HERO ============ */
+.dw-shop-hero { background: var(--dw-ivory); border-bottom: 1px solid var(--dw-border); }
+.dw-shop-hero__inner > * { min-width: 0; }
+.dw-shop-hero__inner { max-width: 1280px; margin: 0 auto; padding: 4.5rem 2rem; display: grid; grid-template-columns: 1.1fr .9fr; gap: 4rem; align-items: center; }
+.dw-shop-eyebrow { text-transform: uppercase; letter-spacing: .28em; font-size: .72rem; font-weight: 700; color: var(--dw-copper); margin-bottom: 1rem; }
+.dw-shop-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1.12; color: var(--dw-forest); margin-bottom: 1.1rem; }
+.dw-shop-lead { color: var(--dw-text-2); max-width: 46ch; line-height: 1.8; margin-bottom: 2rem; }
+.dw-shop-cta { display: flex; gap: .9rem; flex-wrap: wrap; }
+.dw-btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 1.6rem; border-radius: 8px; font-weight: 600; font-size: .95rem; letter-spacing: .02em; text-decoration: none; transition: all .2s ease; }
+.dw-btn--solid { background: var(--dw-forest); color: #fff !important; }
+.dw-btn--solid:hover { background: var(--dw-copper); transform: translateY(-1px); }
+.dw-btn--ghost { border: 1.5px solid var(--dw-forest); color: var(--dw-forest) !important; background: transparent; }
+.dw-btn--ghost:hover { background: var(--dw-forest); color: #fff !important; }
+.dw-shop-hero__img { height: 380px; border-radius: 14px; background-size: cover; background-position: center; box-shadow: 0 24px 48px rgba(25,28,25,.16); }
+.dw-shop-hero__img--fallback { background: linear-gradient(135deg, var(--dw-forest), #16241a); }
+
+/* ============ TOOLBAR KATALOG ============ */
+.dw-catalog { max-width: 1280px; margin: 0 auto; padding: 3.5rem 2rem 4.5rem; }
+.dw-catalog__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.dw-catalog__heading { font-family: 'Playfair Display', Georgia, serif; font-size: 1.9rem; color: var(--dw-forest); }
+.dw-catalog .woocommerce-result-count { margin: .35rem 0 0; color: var(--dw-text-2); font-size: .88rem; }
+.dw-catalog__tools { max-width: 100%; display: flex; gap: .8rem; flex-wrap: wrap; }
+.woocommerce-product-search { display: flex; border: 1px solid var(--dw-border); border-radius: 8px; overflow: hidden; background: #fff; }
+.woocommerce-product-search .search-field { border: none; padding: 0 1rem; height: 44px; font-size: .9rem; outline: none; width: 220px; background: transparent; }
+.woocommerce-product-search button { border: none; background: var(--dw-forest); color: #fff; padding: 0 1.1rem; cursor: pointer; transition: background .2s; }
+.woocommerce-product-search button:hover { background: var(--dw-copper); }
+.woocommerce-ordering select { height: 44px; border: 1px solid var(--dw-border); border-radius: 8px; background: #fff; padding: 0 .9rem; font-size: .88rem; color: var(--dw-text); cursor: pointer; }
+
+/* ============ CHIP KATEGORI ============ */
+.dw-cat-chips { display: flex; gap: .6rem; flex-wrap: wrap; margin: 0 0 2.25rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--dw-border); }
+.dw-cat-chip { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem 1rem; border: 1px solid var(--dw-border); border-radius: 999px; color: var(--dw-text-2); font-size: .84rem; font-weight: 600; text-decoration: none; transition: all .2s ease; background: #fff; }
+.dw-cat-chip:hover { border-color: var(--dw-copper); color: var(--dw-copper); }
+.dw-cat-chip.is-active { background: var(--dw-forest); border-color: var(--dw-forest); color: #fff; }
+.dw-cat-chip__count { font-size: .72rem; opacity: .7; }
+
+/* ============ GRID & KARTU PRODUK (BULLETPROOF) ============ */
+.dw-catalog ul.products {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important; /* minmax(0,..) = kolom tidak bisa melebar melebihi jatahnya */
+    gap: 1.5rem !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    width: 100% !important;
+    float: none !important;
+}
+
+/* PENYEBAB UTAMA kolom kiri kosong:
+   WooCommerce menaruh clearfix ::before / ::after di ul.products.
+   Di CSS Grid keduanya ikut dihitung sebagai item grid. */
+.dw-catalog ul.products::before,
+.dw-catalog ul.products::after {
+    content: none !important;
+    display: none !important;
+}
+
+.dw-catalog ul.products li.product {
+    background: #fff;
+    border: 1px solid var(--dw-border);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 0 !important;
+    width: 100% !important; /* Paksa memenuhi kolom grid */
+    max-width: 100% !important; /* HAPUS batasan 380px yang bikin turun! */
+    float: none !important;
+    transition: transform .2s ease, box-shadow .2s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.dw-catalog ul.products li.product:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(25,28,25,.10);
+}
+
+.dw-catalog ul.products li.product img {
+    width: 100%;
+    height: auto !important; /* lawan height:280px dari tema lama */
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 0 0 1rem !important;
+    transition: transform .25s ease;
+}
+
+.dw-catalog ul.products li.product:hover img {
+    transform: scale(1.02);
+}
+
+.dw-catalog ul.products li.product .woocommerce-loop-product__title {
+    padding: 0 .35rem .35rem !important;
+    margin: 0 !important;
+    font-size: 1.02rem !important;
+    font-weight: 600;
+    color: var(--dw-text);
+    line-height: 1.4;
+}
+
+.dw-catalog ul.products li.product .star-rating {
+    margin: 0 .35rem .5rem;
+}
+
+.dw-catalog ul.products li.product .price {
+    display: block;
+    padding: 0 .35rem .9rem;
+    color: var(--dw-copper);
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.dw-catalog ul.products li.product .price del {
+    color: var(--dw-text-2);
+    font-weight: 400;
+    font-size: .88rem;
+    margin-right: .45rem;
+}
+
+.dw-catalog ul.products li.product .button {
+    display: block;
+    margin: 0 .35rem !important;
+    text-align: center;
+    background: var(--dw-forest) !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+    padding: .72rem 1rem !important;
+    font-weight: 600;
+    font-size: .9rem;
+    transition: background .2s ease;
+    margin-top: auto !important; /* Dorong tombol ke bawah agar sejajar */
+}
+
+.dw-catalog ul.products li.product .button:hover {
+    background: var(--dw-copper) !important;
+}
+
+.dw-catalog ul.products li.product .onsale {
+    top: 1.4rem !important;
+    left: 1.4rem !important;
+    right: auto;
+    margin: 0 !important;
+    background: var(--dw-copper) !important;
+    color: #fff;
+    border-radius: 999px;
+    padding: .35rem .8rem;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    z-index: 2;
+}
+
+/* ============ PAGINATION ============ */
+.dw-catalog nav.woocommerce-pagination { margin-top: 3rem; text-align: center; }
+.dw-catalog .woocommerce-pagination ul { border: none !important; display: inline-flex; gap: .4rem; }
+.dw-catalog .woocommerce-pagination ul li { border: none !important; }
+.dw-catalog .woocommerce-pagination ul li a,
+.dw-catalog .woocommerce-pagination ul li span.current {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 .6rem;
+    border-radius: 8px;
+    border: 1px solid var(--dw-border);
+    color: var(--dw-text);
+    background: #fff;
+    font-weight: 600;
+}
+.dw-catalog .woocommerce-pagination ul li span.current {
+    background: var(--dw-forest);
+    border-color: var(--dw-forest);
+    color: #fff;
+}
+.dw-catalog .woocommerce-pagination ul li a:hover {
+    border-color: var(--dw-copper);
+    color: var(--dw-copper);
+}
+
+/* ============ EMPTY STATE ============ */
+.dw-empty { text-align: center; padding: 4rem 1.5rem; border: 1px dashed var(--dw-border); border-radius: 14px; background: #fff; }
+.dw-empty__title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.5rem; color: var(--dw-forest); margin-bottom: .6rem; }
+.dw-empty__text { color: var(--dw-text-2); margin-bottom: 1.6rem; }
+
+/* ============ BRAND STORY ============ */
+.dw-story { background: var(--dw-forest); color: var(--dw-ivory); }
+.dw-story__inner > * { min-width: 0; }
+.dw-story__inner { max-width: 1280px; margin: 0 auto; padding: 5rem 2rem; display: grid; grid-template-columns: 1.05fr .95fr; gap: 4rem; align-items: center; }
+.dw-shop-eyebrow--light { color: #D8B08C; }
+.dw-story__title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.9rem, 3vw, 2.6rem); color: #fff; margin-bottom: 1.25rem; }
+.dw-story__copy p:not(.dw-shop-eyebrow):not(.dw-story__title) { color: rgba(244,240,231,.82); line-height: 1.85; margin-bottom: 1.1rem; max-width: 52ch; }
+.dw-story__points { display: grid; gap: 1.1rem; }
+.dw-story__point { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 1.4rem 1.6rem; }
+.dw-story__point h3 { color: #fff; font-size: 1.05rem; margin-bottom: .35rem; }
+.dw-story__point p { color: rgba(244,240,231,.75); font-size: .92rem; line-height: 1.7; margin: 0; }
+
+/* ============ NOTIFIKASI WOOCOMMERCE (GLOBAL) ============ */
+.woocommerce-message,
+.woocommerce-info {
+    border-top-color: var(--dw-copper);
+    border-radius: 8px;
+}
+.woocommerce-message::before,
+.woocommerce-info::before {
+    color: var(--dw-copper);
+}
+
+/* ============ FOKUS & REDUCED MOTION ============ */
+.dw-catalog a:focus-visible, .dw-catalog button:focus-visible,
+.dw-catalog select:focus-visible, .dw-catalog input:focus-visible,
+.dw-shop-hero a:focus-visible { outline: 2px solid var(--dw-copper); outline-offset: 2px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .dw-catalog *, .dw-shop-hero *, .dw-story * { transition: none !important; animation: none !important; }
+}
+
+/* ============ RESPONSIVE ============ */
+
+/* Tablet & di bawahnya (≤767px): 2 kolom, hero & story ditumpuk */
+@media (max-width: 767px) {
+    .dw-catalog ul.products { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 1rem !important; }
+    .dw-shop-hero__inner { grid-template-columns: 1fr; gap: 2.5rem; padding: 3.5rem 1.5rem; }
+    .dw-shop-hero__img { height: 300px; }
+    .dw-story__inner { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 1.5rem; }
+}
+
+/* Mobile (≤560px): 1 kolom */
+@media (max-width: 560px) {
+    .dw-catalog { padding: 2.5rem 1.25rem 3.5rem; }
+    .dw-catalog ul.products { grid-template-columns: minmax(0, 1fr) !important; }
+    .dw-catalog ul.products li.product { padding: .6rem .6rem 1rem; }
+    .dw-catalog ul.products li.product .button { font-size: .8rem; padding: .6rem .5rem !important; }
+    .dw-catalog__head { align-items: stretch; flex-direction: column; }
+    .dw-catalog__tools { width: 100%; }
+    .woocommerce-product-search { flex: 1; }
+    .woocommerce-product-search .search-field { width: auto; flex: 1; min-width: 0; }
+    .woocommerce-ordering, .woocommerce-ordering select { max-width: 100%; }
+}
+
+/* =========================================
+   HERO SLIDER — EDITORIAL LUXURY
+   (versi final dengan dukungan banner image)
+   ========================================= */
+
+.dw-hero-slider {
+    position: relative;
+    overflow: hidden;
+    background: var(--dw-ivory);
+    border-bottom: 1px solid var(--dw-border);
+}
+
+.dw-hero-slider__track {
+    display: flex;
+    transition: transform .8s cubic-bezier(.22, .61, .36, 1);
+}
+
+.dw-hero-slide {
+    min-width: 100%;
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+}
+
+/* --- Slide 1: Brand (ivory + foto produk) --- */
+.dw-hero-slide--brand { background: var(--dw-ivory); }
+
+.dw-hero-slide__inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 4rem 2rem 4.5rem;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.dw-hero-slide__title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    line-height: 1.12;
+    color: var(--dw-forest);
+    margin: 0 0 1.1rem;
+}
+
+.dw-hero-slide__lead {
+    color: var(--dw-text-2);
+    max-width: 46ch;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+.dw-hero-slide__cta { display: flex; gap: .9rem; flex-wrap: wrap; }
+
+.dw-btn--light { background: #fff; color: var(--dw-forest) !important; }
+.dw-btn--light:hover { background: var(--dw-ivory); transform: translateY(-1px); }
+
+.dw-hero-slide__img {
+    height: 380px;
+    border-radius: 14px;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 24px 48px rgba(25, 28, 25, .16);
+}
+.dw-hero-slide__img--fallback { background: linear-gradient(135deg, #26392C, #16241a); }
+
+/* --- Slide 2 & 3: Banner dengan gambar asli --- */
+.dw-hero-slide--banner {
+    position: relative;
+    overflow: hidden;
+}
+
+.dw-hero-slide__banner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 1;
+}
+
+.dw-hero-slide__overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(25, 28, 25, 0.85) 0%,
+        rgba(25, 28, 25, 0.6) 50%,
+        rgba(25, 28, 25, 0.3) 100%
+    );
+    z-index: 2;
+}
+
+.dw-hero-slide--banner .dw-hero-slide__inner {
+    position: relative;
+    z-index: 3;
+}
+
+.dw-hero-slide--banner .dw-hero-slide__title,
+.dw-hero-slide--banner .dw-hero-slide__lead {
+    color: #fff;
+}
+
+.dw-hero-slide__badge {
+    display: inline-block;
+    background: rgba(168, 121, 77, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    padding: .4rem 1.1rem;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 1.2rem;
+}
+
+/* --- Panah navigasi --- */
+.dw-hero-slider__arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .4);
+    background: rgba(25, 28, 25, .28);
+    color: #fff;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 5;
+    transition: background .2s ease;
+    backdrop-filter: blur(4px);
+}
+.dw-hero-slider__arrow:hover { background: rgba(25, 28, 25, .55); }
+.dw-hero-slider__arrow--prev { left: 1.25rem; }
+.dw-hero-slider__arrow--next { right: 1.25rem; }
+
+/* --- Titik navigasi --- */
+.dw-hero-slider__dots {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 0;
+    right: 0;
+    display: flex;
+    gap: .5rem;
+    justify-content: center;
+    z-index: 5;
+}
+.dw-hero-slider__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    background: rgba(255, 255, 255, .65);
+    box-shadow: 0 0 0 1px rgba(25, 28, 25, .25);
+    cursor: pointer;
+    transition: all .3s ease;
+}
+.dw-hero-slider__dot.is-active {
+    width: 26px;
+    background: #A8794D;
+    box-shadow: none;
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+    .dw-hero-slide { min-height: 400px; }
+    .dw-hero-slide__inner {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 3rem 1.5rem 4rem;
+    }
+    .dw-hero-slide__img { height: 220px; }
+    .dw-hero-slider__arrow { display: none; }
+    .dw-hero-slide__overlay {
+        background: linear-gradient(
+            180deg,
+            rgba(25, 28, 25, 0.9) 0%,
+            rgba(25, 28, 25, 0.7) 100%
+        );
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dw-hero-slider__track { transition: none !important; }
+}
